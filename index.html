@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SumiRiko AI Opportunities</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e8eee9);--mut:light-dark(#4d5b61,#9db0b4);--brown:light-dark(#a8551b,#e5925a);--sea:light-dark(#bfe3ee,#163746);--sea2:light-dark(#e3f2f6,#112c38);--mag:light-dark(#d6127e,#ff5bab);--line:light-dark(#dcd8c6,#24404c);--card:light-dark(#ffffff,#11262f);
+--a-bg:light-dark(#f4f6f8,#0c171d);--a-sf:light-dark(#ffffff,#15232b);--a-ln:light-dark(#e2e6ea,#25343d);--a-ink:light-dark(#18212a,#e6ecef);--a-mut:light-dark(#66727d,#93a3ad);--a-acc:light-dark(#1f5fd6,#6ea2ff);--a-accbg:light-dark(#e9f0fd,#182b48);--ok:light-dark(#1d7a47,#5fd08e);--okbg:light-dark(#e5f4eb,#14301f);--warn:light-dark(#9a5b00,#f2b35a);--warnbg:light-dark(#fdf1dc,#33260f);--bad:light-dark(#b3261e,#ff7a70);--badbg:light-dark(#fce8e6,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:21px}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.nw{white-space:nowrap}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn:hover{background:var(--brown);border-color:var(--brown)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--sea2);color:var(--ink)}
+nav.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;text-decoration:none;margin-right:auto}
+nav.top .links{display:flex;gap:18px;flex-wrap:wrap}
+nav.top .links a{text-decoration:none;font-weight:600;font-size:15px}
+nav.top .links a:hover{color:var(--brown)}
+.hero{background:var(--sea);padding-bottom:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero p.lede{font-size:18px;max-width:60ch;margin-top:16px}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.totals div{background:var(--bg);padding:14px 16px}
+.totals b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
+.totals span{font-size:14px;color:var(--mut)}
+.land{display:block;width:calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));height:clamp(170px,24vw,300px);margin-top:28px}
+.cases{display:grid;gap:22px}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,.8fr);gap:0;border:1.5px solid var(--ink);border-radius:12px;background:var(--card);overflow:hidden}
+.case>div{padding:22px}
+.case .c1{border-right:1px solid var(--line)}
+.case .c2{border-right:1px solid var(--line)}
+.case .c3{background:var(--sea2);display:flex;flex-direction:column;gap:14px}
+.flag{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--brown)}
+.flag i{width:14px;height:14px;background:var(--mag);clip-path:polygon(0 0,100% 30%,0 60%)}
+.case h3{margin:8px 0 12px}
+.lbl{font-weight:800;font-size:14px;margin:14px 0 4px}
+.lbl:first-child{margin-top:0}
+.case ul{margin:6px 0 0;padding-left:18px}
+.case li{margin:3px 0}
+.big{font-size:clamp(30px,3.6vw,42px);font-weight:800;line-height:1;white-space:nowrap}
+.weeks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:6px}
+.weeks i{height:12px;border-radius:2px;background:var(--line)}
+.weeks i.on{background:var(--brown)}
+.case .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.gantt{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:10px 16px;align-items:center;margin-top:20px}
+.gantt .track{position:relative;height:30px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/16));border-radius:4px}
+.gantt .bar{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--brown);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.gantt .bar.p{background:var(--mag)}
+.gscale{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer{background:var(--ink);color:var(--bg)}
+footer a{color:var(--bg)}
+.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+.dhead{background:var(--sea);padding-bottom:0}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:end;margin-top:6px}
+.dstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.dstats div{background:var(--bg);padding:12px 14px}
+.dstats b{display:block;font-size:26px;font-weight:800;white-space:nowrap}
+.dstats span{font-size:14px;color:var(--mut)}
+.tabs{display:flex;gap:4px;margin-top:22px;flex-wrap:wrap}
+.tabs button{min-height:46px;padding:0 18px;border:0;border-radius:8px 8px 0 0;background:transparent;font-weight:800;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--bg)}
+.tabs button:hover{text-decoration:underline}
+.wt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;margin-bottom:16px;background:var(--card)}
+.wt .ct{font-weight:800;color:var(--mag);white-space:nowrap}
+.wt .nav{display:flex;gap:8px}
+.wt .nav button{min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600}
+.wt .nav button.go{background:var(--mag);border-color:var(--mag);color:#fff}
+.steps{display:grid;gap:0;margin-top:18px;border-left:3px solid var(--brown);margin-left:8px}
+.step{position:relative;padding:0 0 26px 26px}
+.step::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--brown)}
+.step .wk{font-size:14px;font-weight:800;color:var(--brown)}
+.step h3{font-size:19px;margin:2px 0 6px}
+.step p{max-width:72ch}
+.step .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--sea2);border:1px solid var(--line)}
+.step .out{margin-top:8px;font-size:15px}
+.arch{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin-top:16px}
+.arch div{flex:1 1 140px;padding:14px;border:1.5px solid var(--ink);background:var(--card);position:relative;margin-right:18px;margin-bottom:10px;border-radius:8px}
+.arch div:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:16px;height:2px;background:var(--mag)}
+.arch b{display:block;font-size:15px}
+.arch span{font-size:14px;color:var(--mut)}
+.roi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.sl{display:grid;gap:4px;margin-bottom:16px}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+.sl output{font-weight:800;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--brown)}
+.res{position:sticky;top:80px;border:1.5px solid var(--ink);border-radius:12px;padding:20px;background:var(--card)}
+.res .big{font-size:clamp(40px,6vw,64px);color:var(--brown)}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rrow b{white-space:nowrap}
+.rbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;grid-column:1/-1}
+.rbar i{display:block;height:100%;background:var(--brown)}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+.app{border:1px solid var(--a-ln);border-radius:12px;overflow:hidden;background:var(--a-bg);color:var(--a-ink);font:14px/1.45 Inter,system-ui,sans-serif;box-shadow:0 18px 40px -24px #13242e80}
+.chrome{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--a-sf);border-bottom:1px solid var(--a-ln)}
+.chrome i{width:11px;height:11px;border-radius:50%;background:var(--a-ln)}
+.chrome .url{flex:1;background:var(--a-bg);border-radius:6px;padding:4px 10px;font-size:13px;color:var(--a-mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.abody{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:600px}
+.side{background:var(--a-sf);border-right:1px solid var(--a-ln);padding:14px 10px}
+.side .logo{font-weight:700;font-size:15px;padding:4px 8px 14px;display:flex;align-items:center;gap:8px}
+.side .logo i{width:22px;height:22px;border-radius:6px;background:var(--a-acc)}
+.side a{display:block;padding:8px 10px;border-radius:6px;text-decoration:none;color:var(--a-mut);font-weight:500}
+.side a.on{background:var(--a-accbg);color:var(--a-acc);font-weight:600}
+.side .sm{font-size:12px;color:var(--a-mut);padding:16px 10px 4px}
+.main{padding:18px;display:grid;gap:14px;align-content:start}
+.ah{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between}
+.ah h4{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.ah .sub{color:var(--a-mut);font-size:13px}
+.card{background:var(--a-sf);border:1px solid var(--a-ln);border-radius:10px;padding:14px}
+.card h5{margin:0 0 8px;font-size:14px;font-weight:700}
+.ab{min-height:38px;padding:0 14px;border-radius:7px;border:1px solid var(--a-ln);background:var(--a-sf);color:var(--a-ink);font-weight:600;font-size:13px;font-family:Inter,system-ui,sans-serif}
+.ab:hover{border-color:var(--a-acc)}
+.ab.pri{background:var(--a-acc);border-color:var(--a-acc);color:#fff}
+.ab:disabled{opacity:.5;cursor:default}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-w{background:var(--warnbg);color:var(--warn)}.p-b{background:var(--badbg);color:var(--bad)}.p-i{background:var(--a-accbg);color:var(--a-acc)}.p-n{background:var(--a-bg);color:var(--a-mut)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--a-ln);background:var(--a-sf);color:var(--a-ink);font:500 13px Inter,sans-serif}
+.seg button.on{background:var(--a-ink);color:var(--a-sf);border-color:var(--a-ink)}
+.app select,.app input[type=text]{min-height:38px;border:1px solid var(--a-ln);border-radius:7px;background:var(--a-sf);color:var(--a-ink);font:16px Inter,sans-serif;padding:0 10px}
+.app table th{font-size:12px;color:var(--a-mut);font-weight:600;border-bottom:1px solid var(--a-ln);padding:8px}
+.app table td{border-bottom:1px solid var(--a-ln);padding:9px 8px;font-size:13px}
+.app tr.rowb{cursor:pointer}
+.app tr.rowb:hover td{background:var(--a-accbg)}
+.app tr.sel td{background:var(--a-accbg)}
+.sbar{display:flex;align-items:center;gap:8px}
+.sbar .t{flex:1;height:6px;background:var(--a-ln);border-radius:3px;overflow:hidden;min-width:40px}
+.sbar .t i{display:block;height:100%;background:var(--a-acc)}
+.sbar b{width:24px;text-align:right}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+.sig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:9px 0;border-bottom:1px solid var(--a-ln)}
+.sig:last-child{border:0}
+.sig .src{grid-column:2;font-size:12px;color:var(--a-mut)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.kv div{background:var(--a-bg);border-radius:8px;padding:8px 10px}
+.kv span{display:block;font-size:12px;color:var(--a-mut)}
+.kv b{font-size:16px;white-space:nowrap}
+textarea.draft{width:100%;min-height:230px;border:1px solid var(--a-ln);border-radius:8px;background:var(--a-bg);color:var(--a-ink);font:14px/1.55 Inter,sans-serif;padding:10px;resize:vertical}
+.hl{outline:2px solid var(--mag);outline-offset:3px;border-radius:10px;transition:outline-color .3s}
+.cite{display:inline-block;font-size:12px;padding:2px 7px;border-radius:5px;background:var(--a-accbg);color:var(--a-acc);margin:4px 4px 0 0;font-weight:500}
+.chat{display:grid;gap:10px}
+.msg{padding:10px 12px;border-radius:10px;max-width:92%}
+.msg.u{background:var(--a-acc);color:#fff;justify-self:end}
+.msg.a{background:var(--a-sf);border:1px solid var(--a-ln)}
+.msg.a ol{margin:6px 0 0;padding-left:20px}
+.memo h6{font-size:15px;margin:14px 0 4px;font-weight:700}
+.memo p{margin:0 0 6px}
+.chart{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end;height:150px;padding-top:10px}
+.chart .c{position:relative;height:100%;display:flex;align-items:flex-end}
+.chart .c i{display:block;width:100%;background:var(--a-acc);border-radius:3px 3px 0 0}
+.chart .c i.lo{background:var(--bad)}
+.chart .c b{position:absolute;left:-3px;right:-3px;height:2px;background:var(--a-ink)}
+.cx{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;font-size:11px;color:var(--a-mut);text-align:center;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;z-index:50;transition:transform .3s;max-width:calc(100vw - 32px)}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.sample{font-size:13px;color:var(--mut);margin-top:10px}
+.brand img{height:40px;width:auto}
+.lg-l{display:inline-block}.lg-d{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none}:root:not([data-theme=light]) .lg-d{display:inline-block}}
+:root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:inline-block}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .for{padding-left:12px;border-left:1px solid var(--line);font-size:16px}
+footer .flogo{height:44px;width:auto;margin-bottom:14px}
+[hidden]{display:none!important}
+@media(max-width:980px){.case{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.case .c3{grid-column:1/-1}.case .c2{border-right:0}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hero-grid,.dgrid,.two,.roi{grid-template-columns:minmax(0,1fr)}.abody{grid-template-columns:minmax(0,1fr)}.side{display:flex;flex-wrap:wrap;gap:4px;border-right:0;border-bottom:1px solid var(--a-ln);padding:8px}.side .logo{padding:4px 8px}.side .sm{display:none}.res{position:static}}
+@media(max-width:600px){.case{grid-template-columns:minmax(0,1fr)}.case .c1{border-right:0;border-bottom:1px solid var(--line)}.totals{grid-template-columns:minmax(0,1fr)}.wt{grid-template-columns:minmax(0,1fr)}.gantt{grid-template-columns:minmax(0,1fr)}nav.top .links{display:none}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;text-align:left}.chart .c b{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="#" aria-label="PraxisIQ for SumiRiko, home"><img class="lg-l" src="logo.png" alt="PraxisIQ"><img class="lg-d" src="logo-light.png" alt="PraxisIQ"><span class="for">for SumiRiko</span></a><div class="links"><a href="#" data-sec="cases">Use cases</a><a href="#" data-sec="compare">Compare</a><a href="#" data-sec="plan">Rollout</a><a href="#" data-sec="contact">Contact</a></div></div></nav>
+
+<div id="home">
+<header class="band hero">
+ <div class="wrap">
+  <div class="hero-grid">
+   <div>
+    <h1>Three AI builds for SumiRiko’s North American plants</h1>
+    <p class="lede">SumiRiko Ohio has molded anti-vibration rubber in Bluffton since 1988, alongside the Tennessee plants in Midway and Tazewell and the technical center in Novi. Bluffton employs about 530 associates, has room for about 70 more, and is adding roughly 15% capacity. These three builds put AI where that growth is won: fewer scrapped parts on the molding floor, faster answers to OEM quote requests, and new associates productive sooner.</p>
+   </div>
+   <div class="totals" id="totals"></div>
+  </div>
+ </div>
+ <svg class="land" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--brown)"/><stop offset="1" stop-color="var(--ink)"/></linearGradient></defs>
+  <circle cx="930" cy="70" r="40" fill="var(--bg)" opacity=".8"/>
+  <path d="M0 190 L120 120 L200 160 L330 70 L420 140 L520 90 L640 150 L760 60 L860 130 L980 85 L1090 150 L1200 110 V300 H0Z" fill="var(--sea2)"/>
+  <path d="M330 70 L360 92 L345 90 L330 100 L318 88Z M760 60 L792 86 L775 83 L760 95 L745 82Z" fill="var(--bg)"/>
+  <path d="M0 230 L90 180 L190 215 L300 160 L410 205 L520 150 L640 210 L740 170 L850 215 L960 160 L1080 205 L1200 175 V300 H0Z" fill="var(--brown)" opacity=".55"/>
+  <path d="M0 265 L140 220 L260 250 L400 205 L540 245 L680 215 L820 255 L960 220 L1100 250 L1200 230 V300 H0Z" fill="url(#g1)"/>
+  <g fill="none" stroke="var(--bg)" stroke-opacity=".35" stroke-width="1.2" id="contours"></g>
+  <path d="M150 262 C 260 230, 300 250, 380 232 S 560 250, 640 236 S 820 262, 900 240 S 1050 252, 1120 244" fill="none" stroke="var(--mag)" stroke-width="3" stroke-dasharray="8 7"/>
+  <g id="flags"></g>
+ </svg>
+</header>
+
+<section class="band" id="cases"><div class="wrap">
+ <h2>The three use cases</h2>
+ <p class="mut" style="margin:8px 0 22px;max-width:70ch">Each one has a clickable prototype you can walk a plant leader through, a week-by-week build plan, and an ROI model you can change live.</p>
+ <div class="cases" id="caselist"></div>
+</div></section>
+
+<section class="band" id="compare" style="background:var(--sea2)"><div class="wrap">
+ <h2>The Scrap Copilot is worth the most. The Associate Copilot ships first.</h2>
+ <div class="scroll" style="margin-top:20px"><table class="stack" id="cmp"></table></div>
+ <p class="sample">ROI figures are planning estimates built on the assumptions shown in each use case’s ROI model, not SumiRiko data. Adjust them in the ROI tab.</p>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap two">
+ <div>
+  <h2>A 16-week path to all three</h2>
+  <p style="margin-top:14px">Start with the Associate Copilot in one Bluffton molding cell: it needs only work instructions and maintenance history, and it helps the next hires from their first week. The Scrap Copilot follows on the two cells with the highest scrap cost once press and rheometer data are flowing. The RFQ Copilot starts with the Novi technical center once three years of quotes and part data are gathered.</p>
+  <p style="margin-top:12px">Every build keeps a person approving outputs. No press setpoint changes, no quote goes to an OEM and no safety answer replaces the written procedure without someone signing off.</p>
+ </div>
+ <div><div class="gscale"><span>Week 1</span><span>Week 8</span><span>Week 16</span></div><div class="gantt" id="gantt"></div></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap foot">
+ <div><img class="flogo" src="logo-light.png" alt="PraxisIQ"><h2>Walk through a prototype together</h2><p style="margin-top:10px;max-width:60ch">John Shaw, CEO, PraxisIQ, Austin, Texas. Email john@praxisiq.ai</p></div>
+ <div><p style="font-size:14px;opacity:.8;max-width:46ch">Research drawn from us.sumiriko.com, Sumitomo Riko and Sumitomo Electric group pages, and local press. Prototype OEMs, people, part numbers and figures are fictional sample data.</p></div>
+</div></footer>
+</div>
+
+<div id="detail" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const money=n=>n>=1e6?'$'+(n/1e6).toFixed(1)+'M':'$'+Math.round(n/1e3)+'K';
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+
+/* ---------- use case data ---------- */
+const UC=[
+{id:'scrap',name:'Molding Scrap Copilot',tag:'Operations: first-pass yield on every press',weeks:6,
+ pain:'Engine mounts, body mounts and exhaust isolators are mixed, molded and bonded to metal inserts across thousands of cure cycles a shift. A slightly fast compound batch or a drifting platen shows up hours later as flash, non-fill or bond failures, and with Bluffton adding about 15% capacity, every point of scrap costs more. Reading those signals early depends on a few veteran process technicians.',
+ painPts:['Compound batch variation found after parts are already scrapped','Press drift spread across PLCs, rheometer logs and scrap tags','Root-cause history locked in past 8D reports'],
+ sol:'A copilot that joins press cycle data, compound batch tests and inspection results, predicts which presses will run high scrap a shift ahead, explains the likely cause with citations to SumiRiko’s own past 8Ds, and drafts the containment and 8D. Process engineers approve every adjustment.',
+ roiType:'Cost saving: scrap, sorting and premium freight',
+ inputs:[{id:'o',l:'Annual molded output value',min:50,max:400,step:10,v:150,f:v=>'$'+v+'M'},{id:'s',l:'Scrap rate today',min:1,max:6,step:.1,v:3,f:v=>v.toFixed(1)+'%'},{id:'r',l:'Share of scrap eliminated',min:10,max:50,step:1,v:25,f:v=>v+'%'},{id:'e',l:'Sorting or premium-freight events avoided a year',min:0,max:20,step:1,v:6,f:v=>v},{id:'c',l:'Cost of each event',min:10,max:150,step:5,v:40,f:v=>'$'+v+'K'}],
+ calc:v=>[['Scrap eliminated',v.o*1e6*v.s/100*v.r/100],['Containment and premium freight avoided',v.e*v.c*1e3]],
+ arch:[['Presses and mixing','PLC cycles, rheometer, batch records'],['Line data store','Joined by lot, press and time'],['Risk model','Scrap probability per press and shift'],['Quality knowledge','8Ds, PFMEAs, control plans'],['Line console','Engineers approve every change']],
+ build:[
+ ['Week 1','Pick two cells and map the data','Choose the two molding cells with the highest scrap cost. Map press PLC tags, mixing and rheometer records, vision inspection, scrap tags and past 8D reports, and agree what counts as a scrap event.',['Plant walk','PLC tag list','Scrap ledger'],'A baseline scrap rate and cost per cell.'],
+ ['Weeks 1–2','Connect the line data','Collect cure time, platen temperature and pressure for every cycle from the press PLCs, then join compound batch results and scrap tags by lot and timestamp.',['OPC UA or MQTT gateway','Historian export','Postgres'],'A cycle-level dataset linking compound batch, process and defects.'],
+ ['Weeks 2–3','Train the scrap risk model','Model scrap probability per press and shift from process drift, batch properties and ambient conditions, and back-test it on the last 12 months.',['Python','Gradient boosting','Back-test report'],'A risk score that flags rising scrap a shift ahead.'],
+ ['Weeks 3–4','Index the plant’s quality knowledge','Load past 8D reports, control plans, PFMEAs and work instructions so every recommendation cites the incident or standard behind it.',['Claude API','Vector index','Document parsing'],'Root-cause suggestions grounded in SumiRiko’s own history.'],
+ ['Weeks 4–5','Ship the line console','A ranked press list, scrap trends, cited root cause, a recommended adjustment and one-click containment and 8D drafts. Process engineers approve every setpoint change; the system never writes to a press.',['React','Supervisor tablet view'],'Supervisors and process engineers running shifts from the console.'],
+ ['Week 6','Measure and expand','Compare scrap, sorting and premium freight with the baseline, then add the next cells and the Tennessee plants.',['Usage analytics'],'Pilot readout and rollout plan.']]},
+{id:'rfq',name:'RFQ-to-Quote Copilot',tag:'Sales and engineering: win the next platform',weeks:7,
+ pain:'OEM requests for quotation arrive as packages of drawings, specifications, stiffness and durability targets, volumes and PPAP terms, with deadlines measured in days. Engineers at the Novi technical center rebuild the design, compound, tooling and cost largely from scratch, while past designs, CAE results and test reports sit across separate systems. A slow or padded quote loses the sourcing decision for the life of the platform.',
+ painPts:['Requirements buried in long OEM specification packages','Past parts, CAE results and test reports hard to find','Costing rebuilt by hand for every quote'],
+ sol:'A copilot that reads each RFQ package into a cited compliance matrix, finds the closest parts SumiRiko has already designed and validated, builds the cost from compound, cycle time, inserts and tooling, and drafts the quote, deviation list and CAE plan. Engineers review and approve before anything goes to an OEM.',
+ roiType:'Revenue lift plus engineering time',
+ inputs:[{id:'n',l:'RFQs quoted a year',min:20,max:300,step:10,v:120,f:v=>v},{id:'h',l:'Engineering hours saved per RFQ',min:10,max:120,step:5,v:40,f:v=>v+' h'},{id:'r',l:'Loaded engineering cost per hour',min:90,max:200,step:5,v:130,f:v=>'$'+v},{id:'w',l:'Extra programs won a year',min:0,max:6,step:.5,v:2,f:v=>v},{id:'m',l:'Annual gross margin per program',min:50,max:1000,step:25,v:300,f:v=>'$'+v+'K'}],
+ calc:v=>[['Engineering and estimating time returned',v.n*v.h*v.r],['Margin from extra programs won',v.w*v.m*1e3]],
+ arch:[['RFQ packages','OEM portals, email, drawings, specs'],['Requirement extraction','Specs into a cited compliance matrix'],['Part memory','Past designs, CAE, tests, quotes'],['Cost model','Compound, cycle time, inserts, tooling'],['Quote pack','Quote, deviations and CAE plan for review']],
+ build:[
+ ['Week 1','Gather three years of quotes and outcomes','Collect past RFQ packages, submitted quotes, won and lost results, and the part numbers that went to production. Interview the Novi sales and application engineers on how a quote really gets built.',['Interviews','Quote archive'],'A labelled history of RFQs and what happened to each.'],
+ ['Weeks 1–3','Build the part memory','Index released parts by stiffness, envelope, compound, temperature range and test results, linked to drawings, CAE reports and durability tests.',['PLM or PDM export','CAE report parsing','Vector index'],'Any new requirement searchable against every part SumiRiko has made.'],
+ ['Weeks 2–4','Extract requirements from RFQ packages','Claude reads specifications, requirement statements and drawings and builds a compliance matrix that cites the page for each line, flagging gaps and items that need CAE.',['Claude structured outputs','PDF and drawing parsing'],'A compliance matrix in minutes instead of days.'],
+ ['Weeks 4–5','Build the cost model','Compound cost per kilogram, cycle time by press type, inserts and brackets, scrap allowance, packaging, freight and tooling, calibrated against past quotes.',['Python','ERP cost exports'],'A cost build-up the estimating team trusts.'],
+ ['Weeks 5–6','Draft the quote pack','Generate the quote letter, deviation list and CAE plan in SumiRiko’s format. Engineers edit and approve; nothing goes to an OEM without sign-off.',['Docx template','Claude API'],'A reviewable quote pack for every new RFQ.'],
+ ['Week 7','Run it on live RFQs','Quote the next RFQs in parallel with the usual process and compare hours, accuracy and outcomes.',['Usage analytics'],'Pilot readout and rollout plan.']]},
+{id:'associate',name:'Associate Copilot',tag:'People: the next 70 associates up to speed',weeks:5,
+ pain:'Bluffton employs about 530 associates and has room for about 70 more, and the company’s motto calls associates its most valuable resource. New hires learn press operation, insert loading, trimming and inspection from veterans across shifts, while work instructions live in binders and PDFs. Early turnover is costly, and maintenance troubleshooting still depends on a few senior technicians.',
+ painPts:['Answers live with the veteran on another shift','Work instructions hard to find at the press','No live view of who is certified on what'],
+ sol:'A line-side assistant on tablets and phones that answers associates’ questions in English or Spanish from controlled work instructions, the defect catalog and maintenance history, always routes safety and lockout questions to the written procedure and a supervisor, and keeps a live skills matrix so supervisors see coverage by shift.',
+ roiType:'Cost saving plus retention',
+ inputs:[{id:'a',l:'New associates a year',min:20,max:200,step:5,v:90,f:v=>v},{id:'d',l:'Days faster to full rate',min:2,max:20,step:1,v:8,f:v=>v+' days'},{id:'c',l:'Loaded cost per associate day',min:200,max:500,step:10,v:280,f:v=>'$'+v},{id:'t',l:'Early leavers kept a year',min:0,max:30,step:1,v:10,f:v=>v},{id:'k',l:'Cost to replace an associate',min:5,max:25,step:1,v:12,f:v=>'$'+v+'K'},{id:'h',l:'Downtime hours avoided a year',min:0,max:300,step:10,v:60,f:v=>v+' h'},{id:'u',l:'Cost per downtime hour',min:1,max:10,step:.5,v:3,f:v=>'$'+v+'K'}],
+ calc:v=>[['Faster time to full rate',v.a*v.d*v.c],['Early turnover avoided',v.t*v.k*1e3],['Faster troubleshooting',v.h*v.u*1e3]],
+ arch:[['Plant knowledge','Work instructions, defect catalog, SOPs'],['Maintenance history','Work orders and alarm codes'],['Line assistant','Cited answers in English and Spanish'],['Skills matrix','Certifications by associate and shift'],['Supervisor view','Coverage gaps and training']],
+ build:[
+ ['Week 1','Pick one cell and gather documents','Start with one Bluffton molding cell. Collect work instructions, the defect catalog, safety procedures, training records and two years of maintenance work orders.',['Document inventory','Maintenance system export'],'A scoped pilot and a baseline time to full rate.'],
+ ['Weeks 1–2','Build the knowledge layer','Parse instructions and photos into steps, link each step to its controlled revision, and index maintenance history by alarm code and press.',['Document parsing','Vector index','Claude API'],'Every answer traceable to a controlled document.'],
+ ['Weeks 2–3','Ship the line assistant','A tablet and phone assistant that answers in English or Spanish, shows the relevant step and photo, and sends every safety and lockout question to the written procedure and the supervisor.',['React','Translation','Safety guardrails'],'Associates asking at the press instead of hunting for a lead.'],
+ ['Weeks 3–4','Add the skills matrix','Track who is certified on each operation by shift, suggest each associate’s next skill, and show supervisors where coverage is thin.',['Training records','Postgres'],'A live skills matrix for the pilot cell.'],
+ ['Week 5','Measure and expand','Compare time to full rate, first-90-day turnover and repeat maintenance calls with the baseline, then expand to more cells and the Tennessee plants.',['Usage analytics'],'Pilot readout and rollout plan.']]}
+];
+const roiVals={};UC.forEach(u=>{roiVals[u.id]={};u.inputs.forEach(i=>roiVals[u.id][i.id]=i.v)});
+const total=u=>u.calc(roiVals[u.id]).reduce((a,b)=>a+b[1],0);
+
+/* ---------- home ---------- */
+function drawHome(){
+ const sum=UC.reduce((a,u)=>a+total(u),0);
+ $('#totals').innerHTML=`<div><b>${money(sum)}</b><span>combined annual value</span></div><div><b>5–7 wks</b><span>to each working pilot</span></div><div><b>3</b><span>prototypes to click through</span></div>`;
+ $('#caselist').innerHTML=UC.map(u=>{const t=total(u);return `<article class="case">
+ <div class="c1"><span class="flag"><i></i>${u.tag}</span><h3>${u.name}</h3><p class="lbl">Pain point</p><p>${u.pain}</p></div>
+ <div class="c2"><p class="lbl">Solution</p><p>${u.sol}</p><ul>${u.painPts.map(p=>`<li>Solves: ${p.charAt(0).toLowerCase()+p.slice(1)}</li>`).join('')}</ul></div>
+ <div class="c3"><div><p class="lbl">Potential ROI</p><div class="big">${money(t)}<span style="font-size:16px;font-weight:600"> / yr</span></div><p class="mut" style="font-size:14px">${u.roiType}</p></div>
+ <div><p class="lbl">Time to build</p><b>${u.weeks} weeks</b><div class="weeks">${Array.from({length:10},(_,i)=>`<i class="${i<u.weeks?'on':''}"></i>`).join('')}</div></div>
+ <div class="acts"><a class="btn" href="#${u.id}">Open prototype</a><a class="btn ghost" href="#${u.id}" data-tab="build">Build guide</a></div></div></article>`}).join('');
+ const L=['Use case','Value type','Annual value','Weeks','Data needed','First proof point'];
+ $('#cmp').innerHTML=`<thead><tr>${L.map((l,i)=>`<th class="${i==2||i==3?'n':''}">${l}</th>`).join('')}</tr></thead><tbody>`+
+ [['Cost saving','PLC, rheometer and scrap data for 2 cells','High scrap flagged a shift ahead on a live press'],['Revenue lift + engineering time','3 years of RFQs, quotes and part data','A full quote pack in 2 days on a live RFQ'],['Cost saving + retention','Work instructions and maintenance history for 1 cell','9 in 10 line questions answered with a citation']].map((r,i)=>{const u=UC[i];return `<tr><td data-l="${L[0]}"><b>${u.name}</b></td><td data-l="${L[1]}">${r[0]}</td><td data-l="${L[2]}" class="n">${money(total(u))}</td><td data-l="${L[3]}" class="n">${u.weeks}</td><td data-l="${L[4]}">${r[1]}</td><td data-l="${L[5]}">${r[2]}</td></tr>`}).join('')+'</tbody>';
+ const G=[['Associate Copilot',0,5,''],['Scrap Copilot',3,9,''],['RFQ Copilot',6,13,''],['Pilots and rollout',12,16,'p']];
+ $('#gantt').innerHTML=G.map(g=>`<b style="font-size:15px">${g[0]}</b><div class="track"><div class="bar ${g[3]}" style="left:${g[1]/16*100}%;width:${(g[2]-g[1])/16*100}%">Wk ${g[1]+1}–${g[2]}</div></div>`).join('');
+}
+{let c='';for(let k=0;k<7;k++){const y=236+k*9;let d=`M0 ${y}`;for(let x=0;x<=1200;x+=60){d+=` L${x} ${y+Math.sin(x/90+k)*6+Math.cos(x/37)*3}`}c+=`<path d="${d}"/>`}$('#contours').innerHTML=c;
+ $('#flags').innerHTML=[[380,232],[640,236],[900,240]].map(([x,y])=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-46}" stroke="var(--bg)" stroke-width="3"/><path d="M${x} ${y-46} L${x+30} ${y-37} L${x} ${y-28}Z" fill="var(--mag)"/><ellipse cx="${x}" cy="${y+2}" rx="10" ry="3" fill="var(--ink)" opacity=".5"/>`).join('')}
+
+/* ---------- prototypes ---------- */
+const P={};
+
+/* Molding Scrap Copilot */
+{
+const PR=[
+{id:'p14',press:'Press 14',cell:'Compression',part:'Hydraulic engine mount, front',oem:'Northfield Motors · midsize SUV',risk:86,now:4.8,base:2.1,trend:[2.0,2.2,1.9,2.4,2.8,3.3,3.9,4.2,4.6,4.8],
+ sig:[['Compound','Batch B-2291 tests at 58 Mooney units against a 52 target; scorch time 14% shorter','Mixing room rheometer · batch record'],['Process','Lower platen temperature drifting up 4 °C over three shifts','Press PLC · 3,600 cure cycles'],['Defect','Flash and non-fill at the bonded insert edge up 2.6 times','Vision inspection and scrap tags'],['History','Same pattern in March 2025, fixed by replacing the platen thermocouple','8D report SR-0417']],
+ cause:'A faster-curing compound batch on a hot lower platen is starting to cure before the cavity fills at the insert edge.',
+ acts:['Hold the three remaining bins of batch B-2291 for retest','Check lower platen thermocouple TC-2, last replaced 14 months ago','Lower the bottom platen setpoint 3 °C until the thermocouple is checked']},
+{id:'p07',press:'Press 7',cell:'Injection',part:'Body mount, rear',oem:'Ridgeway Trucks · heavy pickup',risk:64,now:3.2,base:2.4,trend:[2.3,2.5,2.4,2.2,2.6,2.7,2.9,3.0,3.1,3.2],
+ sig:[['Process','Injection pressure peaks rising since the Tuesday mold change','Press PLC · 1,900 cycles'],['Defect','Short shots up on cavity 3 only','Scrap tags']],
+ cause:'A partly blocked vent on cavity 3 after the last mold change.',acts:['Inspect and clean the cavity 3 vent at the next break','Confirm vent cleaning is on the mold-change checklist']},
+{id:'p22',press:'Press 22',cell:'Transfer',part:'Exhaust isolator',oem:'Kestrel Automotive · compact crossover',risk:41,now:2.0,base:1.9,trend:[1.8,2.0,1.9,1.7,2.1,1.9,2.0,1.8,2.1,2.0],
+ sig:[['Compound','Humidity in the mixing room above 70% for two days','Building sensors']],cause:'No clear issue yet; humidity is worth watching.',acts:['Watch the next two compound batches']},
+{id:'p03',press:'Press 3',cell:'Injection',part:'Torque rod bushing',oem:'Northfield Motors · sedan',risk:28,now:1.4,base:1.5,trend:[1.6,1.5,1.4,1.5,1.3,1.4,1.5,1.4,1.3,1.4],sig:[['Process','Stable within control limits','Press PLC']],cause:'Running normally.',acts:['No action needed']},
+{id:'p18',press:'Press 18',cell:'Compression',part:'Transmission mount',oem:'Ridgeway Trucks · heavy pickup',risk:22,now:1.2,base:1.6,trend:[1.7,1.6,1.5,1.5,1.4,1.3,1.3,1.2,1.2,1.2],sig:[['Process','Scrap down since the new trim fixture','Scrap tags']],cause:'Running better than baseline.',acts:['No action needed']}];
+const s={cell:'All',sel:null,d8:false,appr:false};
+const rk=r=>r>=75?'p-b':r>=55?'p-w':'p-ok';
+P.scrap={url:'scrap.praxisiq.ai/sumiriko/bluffton/presses',reset(){Object.assign(s,{cell:'All',sel:null,d8:false,appr:false})},
+render(el){
+ const list=PR.filter(p=>s.cell==='All'||p.cell===s.cell);
+ const x=PR.find(p=>p.id===s.sel);
+ const chart=x?`<div class="chart">${x.trend.map(v=>`<div class="c"><i class="${v>3?'lo':''}" style="height:${v/5.5*100}%"></i><b style="bottom:${3/5.5*100}%"></b></div>`).join('')}</div><div class="cx">${x.trend.map((_,i)=>`<span>S${i+1}</span>`).join('')}</div><p style="font-size:12px;color:var(--a-mut);margin-top:6px">Scrap % for the last 10 shifts. Line marks the 3% alert limit.</p>`:'';
+ el.innerHTML=`<div class="abody"><aside class="side"><div class="logo"><i></i>Scrap Copilot</div><a href="#" class="on" onclick="return false">Press risk</a><a href="#" onclick="return false">Compound batches</a><a href="#" onclick="return false">8D library</a><a href="#" onclick="return false">Reports</a><div class="sm">Plant</div><a href="#" onclick="return false">Bluffton, OH</a><a href="#" onclick="return false">Midway, TN</a></aside>
+ <div class="main"><div class="ah"><div><h4>Scrap risk this shift</h4><div class="sub">Bluffton · 2nd shift · re-scored 6 minutes ago from 41 presses</div></div><span class="pill p-b">2 presses above alert</span></div>
+ <div class="kv"><div><span>Plant scrap, 7 days</span><b>2.6%</b></div><div><span>Target</span><b>2.0%</b></div><div><span>Scrap cost this month</span><b>$318K</b></div><div><span>Open 8Ds</span><b>4</b></div></div>
+ <div class="seg" id="scell">${['All','Compression','Injection','Transfer'].map(c=>`<button class="${s.cell===c?'on':''}" data-v="${c}">${c}</button>`).join('')}</div>
+ <div class="${x?'split':''}"><div class="card scroll" style="padding:4px 8px"><table><thead><tr><th>Press</th><th class="n">Scrap now</th><th>Risk next shift</th></tr></thead><tbody>
+ ${list.map(p=>`<tr class="rowb ${s.sel===p.id?'sel':''}" data-id="${p.id}" tabindex="0"><td><b>${p.press}</b> · ${p.cell}<br><span style="color:var(--a-mut)">${p.part}</span></td><td class="n">${p.now.toFixed(1)}%</td><td><div class="sbar"><div class="t"><i style="width:${p.risk}%;background:${p.risk>=75?'var(--bad)':p.risk>=55?'var(--warn)':'var(--a-acc)'}"></i></div><b>${p.risk}</b></div></td></tr>`).join('')}
+ </tbody></table></div>
+ ${x?`<div style="display:grid;gap:12px"><div class="card" id="ptrend"><div class="ah"><div><h4 style="font-size:17px">${x.press} · ${x.part}</h4><div class="sub">${x.oem}</div></div><span class="pill ${rk(x.risk)}">Risk ${x.risk}</span></div>${chart}</div>
+ <div class="card" id="psig"><h5>Why: sourced signals</h5>${x.sig.map(g=>`<div class="sig"><span class="pill p-i">${g[0]}</span><span>${g[1]}</span><span class="src">${g[2]}</span></div>`).join('')}<p style="margin-top:10px"><b>Likely cause.</b> ${x.cause}</p></div>
+ <div class="card" id="pact"><h5>Recommended actions</h5><ol style="margin:0;padding-left:20px">${x.acts.map(a=>`<li>${a}</li>`).join('')}</ol><div class="fl" style="margin-top:10px"><button class="ab pri" id="pappr" ${s.appr?'disabled':''}>${s.appr?'Approved by process engineering':'Approve actions'}</button><button class="ab" id="p8">Draft containment and 8D</button></div></div>
+ ${s.d8?`<div class="card memo" id="p8d">${d8(x)}</div>`:''}</div>`:''}</div></div></div>`;
+ const R=()=>P.scrap.render(el);
+ el.querySelectorAll('#scell button').forEach(b=>b.onclick=()=>{s.cell=b.dataset.v;R()});
+ el.querySelectorAll('tr.rowb').forEach(t=>{const go=()=>{s.sel=t.dataset.id;s.d8=false;s.appr=false;R()};t.onclick=go;t.onkeydown=e=>{if(e.key==='Enter')go()}});
+ const a=el.querySelector('#pappr');if(a)a.onclick=()=>P.scrap.approve(el);
+ const b=el.querySelector('#p8');if(b)b.onclick=()=>{s.d8=true;R();hl(el,'#p8d');toast('Containment plan and 8D draft ready for review')};
+},
+approve(el){s.appr=true;this.render(el);toast('Actions approved · batch hold and maintenance work order created')},
+steps:[
+ ['Every shift the copilot scores all 41 Bluffton presses for scrap risk from cycle data, compound batches and inspection results.',el=>{P.scrap.reset();P.scrap.render(el)}],
+ ['Press 14, a compression press molding hydraulic engine mounts, is at the top of the list.',el=>{s.cell='All';s.sel='p14';s.d8=false;s.appr=false;P.scrap.render(el)}],
+ ['Scrap has climbed for five shifts and crossed the 3% alert limit, but nobody has had time to dig in.',el=>{s.sel='p14';P.scrap.render(el);hl(el,'#ptrend')}],
+ ['The copilot joins the evidence: a fast-curing compound batch, a drifting platen, and an 8D from March 2025 with the same pattern.',el=>{s.sel='p14';P.scrap.render(el);hl(el,'#psig')}],
+ ['Draft the containment plan and 8D, citing the batch records, PLC data and the earlier report.',el=>{s.sel='p14';s.d8=true;P.scrap.render(el);hl(el,'#p8d')}],
+ ['A process engineer approves the actions: the batch is held and a maintenance work order is raised. The copilot never changes a press setting on its own.',el=>{s.sel='p14';s.d8=true;P.scrap.approve(el);hl(el,'#pact')}]]};
+function d8(x){return `<h5>Containment and 8D draft · ${x.press}</h5>
+<h6>D2 Problem</h6><p>Flash and non-fill at the bonded insert edge on the ${x.part.toLowerCase()}, rising from 2.0% to 4.8% scrap over five shifts.</p>
+<h6>D3 Containment</h6><p>Hold remaining bins of batch B-2291. 100% visual check of parts molded since shift S6 (about 2,900 parts). No suspect parts have shipped.</p>
+<h6>D4 Likely root cause</h6><p>Fast-curing compound batch combined with a lower platen running 4 °C hot. Matches 8D SR-0417 (March 2025).</p>
+<h6>D5 Corrective action</h6><p>Replace thermocouple TC-2 and add a platen temperature drift alarm. Tighten the incoming Mooney limit for this compound.</p>
+<span class="cite">Batch record B-2291</span><span class="cite">PLC export, Press 14</span><span class="cite">8D SR-0417</span><span class="cite">Control plan CP-14-07</span>`}
+}
+
+/* RFQ-to-Quote Copilot */
+{
+const RQ=[
+{id:'r1',oem:'Northfield Motors',prog:'NF-27 midsize electric SUV',part:'Motor mounts ×2 and rear subframe mounts ×4',due:'Dec 18',left:'8 days',vol:'210K vehicles a year',val:'$4.6M a year',st:'p-w',
+ req:[['Static stiffness, axial','1,450 N/mm ±10%','Meets','Part 72-1180 measured 1,420','p.14'],['Dynamic stiffness at 200 Hz','≤ 1.4 × static','Check','CAE run needed; motor whine band','p.15'],['Operating temperature','−40 to 125 °C','Meets','Compound NR-B44','p.9'],['Durability','1.2M cycles at ±2.5 kN','Meets','Test report TR-5521','p.22'],['Packaging envelope','92 mm outer diameter max','Gap','Closest part is 96 mm; bracket redesign','Drawing sheet 3'],['Quality','PPAP level 3 and IMDS','Meets','Standard process','p.31']],
+ sim:[['72-1180','Motor mount, NF-21 electric sedan',91,'In production since 2024'],['72-0954','Rear subframe bushing, crossover program',84,'Durability test TR-5521 passed'],['71-7731','Hydraulic mount, midsize SUV',77,'Higher damping than required']]},
+{id:'r2',oem:'Ridgeway Trucks',prog:'Heavy pickup refresh',part:'Cab mount kit ×6',due:'Jan 6',left:'27 days',vol:'95K vehicles a year',val:'$2.1M a year',st:'p-ok',req:[],sim:[]},
+{id:'r3',oem:'Kestrel Automotive',prog:'Compact crossover',part:'Coolant hose set for the battery thermal loop',due:'Jan 12',left:'33 days',vol:'160K vehicles a year',val:'$3.0M a year',st:'p-ok',req:[],sim:[]},
+{id:'r4',oem:'Northfield Motors',prog:'Fuel-cell truck pilot',part:'Hydrogen-compatible hose assemblies',due:'Jan 20',left:'41 days',vol:'4K vehicles a year',val:'$0.6M a year',st:'p-ok',req:[],sim:[]}];
+const q={sel:null,quote:false,sent:false};
+const sp=t=>t==='Meets'?'p-ok':t==='Gap'?'p-b':'p-w';
+const QT=`Northfield Motors Purchasing,\n\nThank you for the opportunity to quote the NF-27 motor and rear subframe mounts.\n\nPrice per vehicle set (6 parts): $68.40 at 210,000 vehicles a year\nTooling: $412,000, paid at PPAP approval\nLead time: 26 weeks from nomination to PPAP\n\nDesign basis: derived from production part 72-1180 (NF-21) and bushing 72-0954, using compound NR-B44.\n\nDeviations and open items:\n1. Envelope: we propose a 92 mm design with a revised bracket; drawing to follow within 10 days.\n2. Dynamic stiffness at 200 Hz will be confirmed by CAE before design freeze.\n\nWe would welcome a technical review with your NVH team.\n\nSumiRiko Technical Center America, Novi, Michigan`;
+P.rfq={url:'rfq.praxisiq.ai/sumiriko/novi/inbox',reset(){Object.assign(q,{sel:null,quote:false,sent:false})},
+render(el){
+ const x=RQ.find(r=>r.id===q.sel);
+ let right='';
+ if(x&&x.req.length){right=`<div style="display:grid;gap:12px"><div class="card" id="qreq"><div class="ah"><div><h4 style="font-size:17px">${x.prog}</h4><div class="sub">${x.part} · ${x.vol}</div></div><span class="pill p-w">Due ${x.due}</span></div>
+ <div class="fl" style="margin:10px 0 4px"><span class="pill p-ok">4 meet</span><span class="pill p-w">1 needs CAE</span><span class="pill p-b">1 gap</span><span style="font-size:12px;color:var(--a-mut)">Read from 184 pages and 9 drawings in 3 minutes</span></div>
+ <div class="scroll"><table><thead><tr><th>Requirement</th><th>Target</th><th>Status</th><th>Evidence</th></tr></thead><tbody>${x.req.map(r=>`<tr><td>${r[0]}<br><span class="cite">${r[4]}</span></td><td class="nw">${r[1]}</td><td><span class="pill ${sp(r[2])}">${r[2]}</span></td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card" id="qsim"><h5>Closest parts SumiRiko has already validated</h5>${x.sim.map(m=>`<div class="sig"><span class="pill p-i">${m[2]}% match</span><span><b>${m[0]}</b> · ${m[1]}</span><span class="src">${m[3]}</span></div>`).join('')}</div>
+ <div class="card" id="qcost"><h5>Cost build-up per vehicle set</h5><div class="kv"><div><span>Compound</span><b>$21.80</b></div><div><span>Inserts and brackets</span><b>$18.60</b></div><div><span>Conversion</span><b>$14.20</b></div><div><span>Scrap, pack, freight</span><b>$5.10</b></div><div><span>Price</span><b>$68.40</b></div><div><span>Tooling</span><b>$412K</b></div></div><p style="font-size:12px;color:var(--a-mut);margin-top:8px">Calibrated on 38 past quotes for similar mounts. Margin within the 12–16% guideline.</p></div>
+ <div class="card" id="qquote"><h5>Quote pack</h5>${q.quote?`<textarea class="draft" id="qtext" aria-label="Draft quote"></textarea><div class="fl" style="margin-top:8px"><button class="ab pri" id="qsend" ${q.sent?'disabled':''}>${q.sent?'Sent for engineering sign-off':'Send for engineering sign-off'}</button><button class="ab" id="qcae">Open CAE plan</button></div>`:`<p style="color:var(--a-mut);margin:0 0 8px">Quote letter, deviation list and CAE plan in SumiRiko’s format. Nothing goes to the OEM without sign-off.</p><button class="ab pri" id="qgen">Draft quote pack</button>`}</div></div>`}
+ else if(x){right=`<div class="card"><h4 style="font-size:17px">${x.prog}</h4><p style="margin-top:8px;color:var(--a-mut)">Package received. The compliance matrix is queued; in this prototype, open the NF-27 request to see a finished one.</p></div>`}
+ el.innerHTML=`<div class="abody"><aside class="side"><div class="logo"><i></i>RFQ Copilot</div><a href="#" class="on" onclick="return false">RFQ inbox</a><a href="#" onclick="return false">Part memory</a><a href="#" onclick="return false">Cost model</a><a href="#" onclick="return false">Win and loss</a><div class="sm">Team</div><a href="#" onclick="return false">Novi technical center</a></aside>
+ <div class="main"><div class="ah"><div><h4>Open requests for quotation</h4><div class="sub">4 open · 2,316 released parts indexed · 3 years of quotes and outcomes</div></div><span class="pill p-i">$10.3M a year in play</span></div>
+ <div class="kv"><div><span>Median days to quote</span><b>4.5</b></div><div><span>Before the copilot</span><b>13</b></div><div><span>Win rate, 12 months</span><b>31%</b></div></div>
+ <div class="${x?'split':''}"><div class="card scroll" style="padding:4px 8px"><table><thead><tr><th>Request</th><th class="n">Value</th><th class="n">Due</th></tr></thead><tbody>
+ ${RQ.map(r=>`<tr class="rowb ${q.sel===r.id?'sel':''}" data-id="${r.id}" tabindex="0"><td><b>${r.oem}</b> · ${r.prog}<br><span style="color:var(--a-mut)">${r.part}</span></td><td class="n">${r.val}</td><td class="n"><span class="pill ${r.st}">${r.left}</span></td></tr>`).join('')}
+ </tbody></table></div>${right}</div></div></div>`;
+ const R=()=>P.rfq.render(el);
+ el.querySelectorAll('tr.rowb').forEach(t=>{const go=()=>{q.sel=t.dataset.id;q.quote=false;q.sent=false;R()};t.onclick=go;t.onkeydown=e=>{if(e.key==='Enter')go()}});
+ const g=el.querySelector('#qgen');if(g)g.onclick=()=>P.rfq.draft(el);
+ const sd=el.querySelector('#qsend');if(sd)sd.onclick=()=>P.rfq.send(el);
+ const c=el.querySelector('#qcae');if(c)c.onclick=()=>toast('CAE plan: 2 runs on dynamic stiffness and the 92 mm envelope');
+ const ta=el.querySelector('#qtext');if(ta)ta.value=QT;
+},
+draft(el){q.sel='r1';q.quote=true;q.sent=false;this.render(el);const ta=el.querySelector('#qtext');let i=0;ta.value='';const t=setInterval(()=>{i+=8;ta.value=QT.slice(0,i);if(i>=QT.length)clearInterval(t)},16)},
+send(el){q.sent=true;const v=(el.querySelector('#qtext')||{}).value||QT;this.render(el);const t2=el.querySelector('#qtext');if(t2)t2.value=v;toast('Quote pack sent to the application engineer and sales lead for sign-off')},
+steps:[
+ ['Requests for quotation from every OEM land in one inbox, with value and due date. Four are open.',el=>{P.rfq.reset();P.rfq.render(el)}],
+ ['Open the NF-27 electric SUV request. The copilot has read 184 pages and 9 drawings into a cited compliance matrix: one gap, one item for CAE.',el=>{q.sel='r1';q.quote=false;q.sent=false;P.rfq.render(el);hl(el,'#qreq')}],
+ ['It finds parts SumiRiko has already designed and validated, so engineering starts from a proven mount instead of a blank sheet.',el=>{q.sel='r1';P.rfq.render(el);hl(el,'#qsim')}],
+ ['The cost builds itself from compound, inserts, cycle time and tooling, calibrated on past quotes.',el=>{q.sel='r1';P.rfq.render(el);hl(el,'#qcost')}],
+ ['Draft the quote pack: price, tooling, lead time and the deviations the OEM needs to see.',el=>{P.rfq.draft(el);setTimeout(()=>hl(el,'#qquote'),50)}],
+ ['Send it for engineering sign-off. A quote that took about two weeks is ready for review in days.',el=>{if(!q.quote)P.rfq.draft(el);P.rfq.send(el)}]]};
+}
+
+/* Associate Copilot */
+{
+const Q=[
+['How do I load the bonded insert on Press 14?',`<ol><li>Check the insert for primer coverage: no bare metal, no runs.</li><li>Place it with the flat face up and the locating hole on the left pin.</li><li>Press it down until both pins seat; you should hear a click.</li><li>Clear the light curtain and start the cycle with both hands.</li></ol>`,['Work instruction WI-C14-03 rev F, steps 4–7','Photo: correct insert orientation']],
+['What does a non-fill at the insert edge look like, and what do I do?','A non-fill shows as a shiny gap or thin rubber where the rubber meets the metal edge. Put the part in the red scrap bin, write the press and time on the tag, and tell your lead if you see two in one hour. Do not trim it out.',['Defect catalog DC-22','Quality alert QA-2026-31']],
+['La prensa 14 marca la alarma E-41. ¿Qué hago?','La alarma E-41 indica una falla de temperatura en la platina. No abra el molde ni intente repararla. Detenga la prensa con el botón de paro, avise a su supervisor y llame a mantenimiento por la radio, canal 3. Cualquier trabajo dentro de la prensa requiere bloqueo y etiquetado según el procedimiento escrito.',['Procedimiento de bloqueo SP-07','Historial de mantenimiento: 11 alarmas E-41','Supervisor notificado']]];
+const PPL=[['Maria R.','2nd',9,[2,1,1,0,2,0]],['Devon K.','2nd',31,[2,2,2,1,2,0]],['Luis A.','2nd',4,[1,0,1,0,2,0]],['Tasha W.','1st',220,[2,2,2,2,2,2]],['Ben O.','3rd',16,[2,1,2,0,2,0]],['Ana G.','3rd',58,[2,2,2,2,2,1]]];
+const SK=['Press start-up','Insert loading','Visual inspection','Trim fixture','Lockout','Mold change'];
+const NX=['Visual inspection','Trim fixture','Insert loading','—','Trim fixture','Mold change'];
+const a={tab:'ask',asked:[],lang:'English'};
+const lv=n=>n===2?'<span class="pill p-ok">Certified</span>':n===1?'<span class="pill p-w">Training</span>':'<span class="pill p-n">—</span>';
+P.associate={url:'line.praxisiq.ai/sumiriko/bluffton/cell-c',reset(){Object.assign(a,{tab:'ask',asked:[],lang:'English'})},
+render(el){
+ const tabs=`<div class="seg">${[['ask','Ask at the line'],['skills','Skills matrix']].map(x=>`<button class="${a.tab===x[0]?'on':''}" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+ let body;
+ if(a.tab==='ask'){body=`<div class="ah"><div><h4>Ask at the line</h4><div class="sub">Bluffton · Cell C · Press 14 · 2nd shift · Maria R., day 9</div></div><div class="seg">${['English','Español'].map(l=>`<button class="${a.lang===l?'on':''}" data-l="${l}">${l}</button>`).join('')}</div></div>${tabs}
+ <div class="card"><div class="chat" id="achat">${a.asked.length?a.asked.map(i=>`<div class="msg u">${Q[i][0]}</div><div class="msg a">${Q[i][1]}<div>${Q[i][2].map(c=>`<span class="cite">${c}</span>`).join('')}</div></div>`).join(''):'<p style="color:var(--a-mut)">Ask anything about this press, in English or Spanish. Every answer links to the controlled document it came from. Safety and lockout questions always go to the written procedure and your supervisor.</p>'}</div>
+ <div class="fl" style="margin-top:12px">${Q.map((x,i)=>a.asked.includes(i)?'':`<button class="ab" data-q="${i}">${x[0]}</button>`).join('')}</div>
+ <form class="fl" id="aform" style="margin-top:10px"><input type="text" placeholder="Type a question" style="flex:1" aria-label="Question"><button class="ab pri">Ask</button></form><p id="ahint" style="color:var(--a-mut);font-size:12px;margin-top:6px"></p></div>`}
+ else{body=`<div class="ah"><div><h4>Skills matrix · Cell C</h4><div class="sub">Certifications from training records, updated at sign-off</div></div><span class="pill p-w">3rd shift: one certified mold changer</span></div>${tabs}
+ <div class="kv"><div><span>Associates in cell</span><b>24</b></div><div><span>New in last 90 days</span><b>7</b></div><div><span>Median days to full rate</span><b>19</b></div><div><span>Before the copilot</span><b>27</b></div></div>
+ <div class="card scroll" id="askill" style="padding:4px 8px"><table><thead><tr><th>Associate</th>${SK.map(k=>`<th>${k}</th>`).join('')}<th>Suggested next</th><th></th></tr></thead><tbody>${PPL.map((p,i)=>`<tr><td><b>${p[0]}</b><br><span style="color:var(--a-mut)">${p[1]} shift · day ${p[2]}</span></td>${p[3].map(lv).join('')}<td>${NX[i]}</td><td>${NX[i]==='—'?'':`<button class="ab" data-as="${p[0]}|${NX[i]}">Assign</button>`}</td></tr>`).join('')}</tbody></table></div>`}
+ el.innerHTML=`<div class="abody"><aside class="side"><div class="logo"><i></i>Associate Copilot</div><a href="#" class="${a.tab==='ask'?'on':''}" onclick="return false">Ask at the line</a><a href="#" class="${a.tab==='skills'?'on':''}" onclick="return false">Skills matrix</a><a href="#" onclick="return false">Work instructions</a><a href="#" onclick="return false">Shift handoff</a><div class="sm">Plant</div><a href="#" onclick="return false">Bluffton, OH</a></aside><div class="main">${body}</div></div>`;
+ const R=()=>P.associate.render(el);
+ el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{a.tab=b.dataset.t;R()});
+ el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{a.lang=b.dataset.l;R()});
+ el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{a.asked.push(+b.dataset.q);R()});
+ el.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{const [n,k]=b.dataset.as.split('|');toast(`${k} training assigned to ${n} with a certified trainer on shift`)});
+ const f=el.querySelector('#aform');if(f)f.onsubmit=e=>{e.preventDefault();el.querySelector('#ahint').textContent='In the live build, the assistant answers any question from the plant’s controlled documents. In this prototype, try one of the suggested questions above.'};
+},
+steps:[
+ ['Maria is on day 9 at Press 14 on second shift. Her trainer is on another press, so she asks the assistant on the line tablet.',el=>{P.associate.reset();P.associate.render(el)}],
+ ['She asks how to load the bonded insert. The answer is the controlled work instruction, step by step, with the photo.',el=>{Object.assign(a,{tab:'ask',lang:'English'});if(!a.asked.includes(0))a.asked.push(0);P.associate.render(el);hl(el,'#achat')}],
+ ['She spots a suspect part and asks what a non-fill looks like and what to do. The answer cites the defect catalog and a current quality alert.',el=>{a.tab='ask';[0,1].forEach(i=>{if(!a.asked.includes(i))a.asked.push(i)});P.associate.render(el);hl(el,'#achat')}],
+ ['A teammate asks in Spanish about alarm E-41. Safety questions never get a workaround: stop, call the supervisor, follow lockout.',el=>{a.tab='ask';a.lang='Español';[0,1,2].forEach(i=>{if(!a.asked.includes(i))a.asked.push(i)});P.associate.render(el);hl(el,'#achat')}],
+ ['Supervisors see the skills matrix: who is certified on what, by shift, and where coverage is thin.',el=>{a.tab='skills';P.associate.render(el);hl(el,'#askill')}],
+ ['Assign Maria’s next skill with a certified trainer on her shift. Time to full rate falls from 27 days toward 19.',el=>{a.tab='skills';P.associate.render(el);toast('Visual inspection training assigned to Maria R. with a certified trainer on shift')}]]};
+}
+function hl(el,s){el.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));const t=el.querySelector(s);if(t){t.classList.add('hl');t.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(()=>t.classList.remove('hl'),2600)}}
+
+/* ---------- detail ---------- */
+let cur=null,tab='proto',wi=0;
+function drawDetail(u){
+ const t=total(u);
+ $('#detail').innerHTML=`<header class="band dhead"><div class="wrap"><a class="back" href="#">← All use cases</a>
+ <div class="dgrid"><div><span class="flag"><i></i>${u.tag}</span><h1 style="margin-top:8px">${u.name}</h1><p style="margin-top:12px;max-width:70ch"><b>Pain.</b> ${u.pain}</p><p style="margin-top:8px;max-width:70ch"><b>Solution.</b> ${u.sol}</p></div>
+ <div class="dstats"><div><b id="dtot">${money(t)}</b><span>potential value a year</span></div><div><b>${u.weeks} weeks</b><span>to a working pilot</span></div></div></div>
+ <div class="tabs" role="tablist">${[['proto','Interactive prototype'],['build','Step-by-step build'],['roi','ROI model']].map(x=>`<button role="tab" aria-selected="${tab===x[0]}" data-tab="${x[0]}">${x[1]}</button>`).join('')}</div></div></header>
+ <section class="band"><div class="wrap" id="tabbody"></div></section>`;
+ $('#detail').querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;drawDetail(u)});
+ const tb=$('#tabbody');
+ if(tab==='proto'){const m=P[u.id];
+  tb.innerHTML=`<div class="wt"><span class="ct" id="wct"></span><span id="wtx"></span><div class="nav"><button id="wprev">Back</button><button class="go" id="wnext">Next step</button></div></div><div class="app"><div class="chrome"><i></i><i></i><i></i><span class="url">${m.url}</span></div><div id="appel"></div></div><p class="sample">Sample data: every OEM, person, part number and figure in this prototype is fictional. Use the guided steps above or click freely.</p>`;
+  const el=$('#appel');
+  const show=()=>{$('#wct').textContent=`Step ${wi+1} of ${m.steps.length}`;$('#wtx').textContent=m.steps[wi][0];$('#wprev').disabled=wi===0;$('#wnext').textContent=wi===m.steps.length-1?'Start over':'Next step'};
+  $('#wnext').onclick=()=>{wi=wi===m.steps.length-1?0:wi+1;m.steps[wi][1](el);show()};
+  $('#wprev').onclick=()=>{if(wi>0){wi--;m.steps[wi][1](el);show()}};
+  m.steps[wi][1](el);show()}
+ else if(tab==='build'){
+  tb.innerHTML=`<h2>How we’d build it in ${u.weeks} weeks</h2><div class="arch">${u.arch.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div>
+  <div class="steps">${u.build.map(s=>`<div class="step"><span class="wk">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p><div class="tools">${s[3].map(x=>`<span class="chip">${x}</span>`).join('')}</div><p class="out"><b>Done when:</b> ${s[4]}</p></div>`).join('')}</div>
+  <p class="note">Team: one PraxisIQ forward-deployed engineer and a solutions lead, with a named SumiRiko sponsor and a few hours a week from the people who will use it.</p>`}
+ else{const v=roiVals[u.id];
+  tb.innerHTML=`<div class="roi"><div><h2>Change the assumptions</h2><p class="mut" style="margin:8px 0 18px">Defaults are conservative planning figures, not SumiRiko data. Replace them with your own.</p>${u.inputs.map(i=>`<div class="sl"><label for="in-${i.id}">${i.l}<output id="o-${i.id}">${i.f(v[i.id])}</output></label><input type="range" id="in-${i.id}" min="${i.min}" max="${i.max}" step="${i.step}" value="${v[i.id]}"></div>`).join('')}<button class="btn ghost" id="rreset">Reset to defaults</button></div>
+  <div class="res" id="res"></div></div>`;
+  const draw=()=>{const parts=u.calc(v),sm=parts.reduce((a,b)=>a+b[1],0);$('#res').innerHTML=`<p class="lbl">Estimated value a year</p><div class="big">${money(sm)}</div><p class="mut" style="margin-bottom:10px">${u.roiType}</p>${parts.map(p=>`<div class="rrow"><span>${p[0]}</span><b>${money(p[1])}</b><div class="rbar"><i style="width:${sm?p[1]/sm*100:0}%"></i></div></div>`).join('')}<p class="note">Payback: a ${u.weeks}-week build typically costs a small fraction of the first year’s value at these assumptions.</p>`;$('#dtot').textContent=money(sm)};
+  u.inputs.forEach(i=>{$('#in-'+i.id).oninput=e=>{v[i.id]=+e.target.value;$('#o-'+i.id).textContent=i.f(v[i.id]);draw()}});
+  $('#rreset').onclick=()=>{u.inputs.forEach(i=>v[i.id]=i.v);drawDetail(u)};
+  draw()}
+}
+
+/* ---------- router ---------- */
+let pendingTab=null;
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-tab]');if(a)pendingTab=a.dataset.tab;const s=e.target.closest('a[data-sec]');if(s){e.preventDefault();if(location.hash)location.hash='';setTimeout(()=>document.getElementById(s.dataset.sec).scrollIntoView({behavior:'smooth'}),30)}});
+function route(){const id=location.hash.slice(1);const u=UC.find(x=>x.id===id);
+ if(u){if(cur!==u.id){wi=0;tab='proto';if(P[u.id].reset)P[u.id].reset()}if(pendingTab){tab=pendingTab;pendingTab=null}cur=u.id;$('#home').hidden=true;$('#detail').hidden=false;drawDetail(u);window.scrollTo(0,0)}
+ else{cur=null;$('#detail').hidden=true;$('#home').hidden=false;drawHome()}}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
